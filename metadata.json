@@ -1,0 +1,6 @@
+{
+  "name": "Deadline Guardian AI",
+  "description": "Predict. Plan. Finish. AI that prevents missed deadlines before they happen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

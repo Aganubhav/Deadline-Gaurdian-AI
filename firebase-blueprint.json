@@ -1,0 +1,171 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with gamification stats",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase user ID" },
+        "email": { "type": "string", "description": "User email address" },
+        "displayName": { "type": "string", "description": "Display name" },
+        "xp": { "type": "integer", "description": "Experience points" },
+        "level": { "type": "integer", "description": "Current level" },
+        "streak": { "type": "integer", "description": "Consecutive active days" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "settings": { "type": "object", "description": "User preferences" }
+      },
+      "required": ["uid", "email", "xp", "level", "streak", "createdAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "A task with deadline analysis properties",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "deadline": { "type": "string", "format": "date" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "estimatedHours": { "type": "number" },
+        "category": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard", "expert"] },
+        "recurring": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "progress": { "type": "number", "description": "Percentage completed 0-100" },
+        "status": { "type": "string", "enum": ["pending", "in_progress", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "postponedCount": { "type": "integer" },
+        "lastActiveTime": { "type": "string", "format": "date-time" },
+        "riskScore": { "type": "integer", "description": "0-100 computed risk" },
+        "successProbability": { "type": "string", "enum": ["Very Safe", "Safe", "Risky", "Critical"] },
+        "hasIntelligence": { "type": "boolean" }
+      },
+      "required": ["id", "userId", "name", "deadline", "priority", "estimatedHours", "progress", "status", "createdAt"]
+    },
+    "Milestone": {
+      "title": "Milestone",
+      "description": "Suggested milestone from Gemini for a task",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "taskId": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "dueDate": { "type": "string", "format": "date" }
+      },
+      "required": ["id", "taskId", "userId", "name", "completed", "dueDate"]
+    },
+    "RiskReport": {
+      "title": "RiskReport",
+      "description": "Gemini AI deep analysis for task risk",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "taskId": { "type": "string" },
+        "userId": { "type": "string" },
+        "riskScore": { "type": "integer" },
+        "successProbability": { "type": "string" },
+        "complexity": { "type": "string" },
+        "bestStrategy": { "type": "string" },
+        "blockers": { "type": "array" },
+        "sessions": { "type": "array" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "taskId", "userId", "riskScore", "successProbability", "complexity", "createdAt"]
+    },
+    "RecoveryPlan": {
+      "title": "RecoveryPlan",
+      "description": "Recovery steps if risk is high",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "taskId": { "type": "string" },
+        "userId": { "type": "string" },
+        "schedule": { "type": "array" },
+        "dailyTargets": { "type": "array" },
+        "focusSessions": { "type": "integer" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "taskId", "userId", "schedule", "createdAt"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Unlocked badge or reward",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "badgeId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "unlockedAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "badgeId", "name", "description", "unlockedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Smart alerts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "title", "message", "type", "read", "createdAt"]
+    },
+    "ChatHistory": {
+      "title": "ChatHistory",
+      "description": "Interactive AI coach message",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "message": { "type": "string" },
+        "response": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "message", "response", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile collection"
+    },
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "User tasks"
+    },
+    "/milestones/{milestoneId}": {
+      "schema": "Milestone",
+      "description": "Suggested milestones"
+    },
+    "/riskReports/{reportId}": {
+      "schema": "RiskReport",
+      "description": "AI Risk Reports"
+    },
+    "/recoveryPlans/{planId}": {
+      "schema": "RecoveryPlan",
+      "description": "Task recovery plans"
+    },
+    "/achievements/{achievementId}": {
+      "schema": "Achievement",
+      "description": "User unlocked achievements"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "In-app smart alerts"
+    },
+    "/chatHistory/{chatId}": {
+      "schema": "ChatHistory",
+      "description": "User-AI chat interactions"
+    }
+  }
+}
